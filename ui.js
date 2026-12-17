@@ -1,0 +1,132 @@
+const menu=document.querySelector('.toggle'), nav=document.querySelector('nav')
+function expand(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',open)
+ menu.textContent=open?'Chiudi':'Menu'
+}
+menu.hidden=false
+const phone=matchMedia('(max-width:760px)')
+function resize(){menu.hidden=!phone.matches; expand(false)}
+phone.addEventListener('change',resize)
+resize()
+document.body.classList.add('js')
+menu.onclick=()=>expand(!nav.classList.contains('open'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}})
+for(const type of ['click','focusin'])document.addEventListener(type,e=>{if(!e.target.closest('header'))expand(false)})
+const group=document.querySelector('.controls')
+if(group){
+ const buttons=group.querySelectorAll('button'), layers=document.querySelectorAll('.layer')
+ const stage=document.querySelector('.stage'),reset=document.querySelector('.reset')
+ const notes=['I cavi collegano le postazioni dell’aula agli apparati di rete.','Dai quadri partono le linee che alimentano le luci e le apparecchiature.','I canali distribuiscono l’aria trattata negli ambienti.']
+ function show(i){
+ stage.dispatchEvent(new CustomEvent('piano',{detail:i}))
+ buttons.forEach((item,j)=>{
+ item.setAttribute('aria-pressed',i===j)
+ layers[j].classList.toggle('dim',i!==-1&&i!==j)
+ layers[j].classList.toggle('selected',i===j)
+ })
+ document.querySelector('.readout').textContent=notes[i]||''
+ reset.hidden=i===-1
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(b.getAttribute('aria-pressed')==='true'?-1:i))
+ reset.onclick=()=>{group.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});show(-1)}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!reset.hidden)reset.click()})
+ group.hidden=false
+ const plan=new URLSearchParams(location.search).get('piano')
+ if(plan!==null&&/^[012]$/.test(plan))show(Number(plan))
+}
+
+if(group){
+ const hero=document.querySelector('.hero'),tour=document.querySelector('.journey'),canvas=hero.querySelector('.walk')
+ const copy=hero.querySelector('.copy'),chapters=[...hero.querySelectorAll('.chapter')]
+ const stage=document.querySelector('.stage'),enter=hero.querySelector('.enter'),pass=hero.querySelector('.pass')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),save=navigator.connection?.saveData||/(^|-)2g|3g/.test(navigator.connection?.effectiveType||'')||(navigator.deviceMemory||8)<3
+ const stops=[...hero.querySelectorAll('[data-stop]')]
+ const modal=document.querySelector('dialog'),film=modal.querySelector('video'),watch=hero.querySelector('.watch')
+ watch.hidden=false
+ watch.onclick=()=>{modal.showModal();film.currentTime=0;film.play().catch(()=>{})}
+ modal.querySelector('.close').onclick=()=>modal.close()
+ modal.onclose=()=>film.pause()
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const ease=x=>clamp(x)**2*(3-2*clamp(x))
+ let draw,loaded=false,inFlight=false,frame=0,position=0,last=0,active=false
+ function distance(){return tour.offsetHeight-hero.offsetHeight}
+ function show(el,a){
+ el.style.opacity=a;el.style.transform='translateY('+((1-a)*12)+'px)'
+ el.inert=a<.2
+ }
+ function paint(now){
+ frame=0
+ if(!active)return
+ const dest=clamp(-tour.getBoundingClientRect().top/Math.max(1,distance()))
+ if(dest===1&&position===1&&tour.getBoundingClientRect().bottom<0)return
+ const diff=dest-position
+ const dt=Math.max(8,Math.min(60,now-last));last=now
+ position=Math.abs(diff)<.00025||Math.abs(diff)>.46?dest:position+diff*(1-Math.exp(-dt/86))
+ draw(position)
+ // u: percorso intero; i primi A sono la strada, t è la visita originale nell'edificio
+ const u=position,A=.2,t=(u-A)/(1-A)
+ const idx=u<A*.9?0:t<.18?1:t<.425?2:t<.74?3:4
+ show(copy,1-ease((u-.03)/.05))
+ show(chapters[0],ease((u-.085)/.035)*(1-ease((u-.17)/.03)))
+ show(chapters[1],ease((t-.17)/.075)*(1-ease((t-.355)/.07)))
+ show(chapters[2],ease((t-.422)/.07)*(1-ease((t-.67)/.074)))
+ show(chapters[3],ease((t-.748)/.09))
+ stops.forEach((s,i)=>s.setAttribute('aria-pressed',idx===i))
+ pass.hidden=u<.06||t>.97
+ enter.querySelector('span').textContent=['Vai all’edificio','Entra nell’edificio','Vai agli impianti','Entra in aula','Esplora la sezione'][idx]
+ hero.style.setProperty('--pos',(u*100)+'%')
+ if(dest!==position)update()
+ }
+ function update(){if(active&&!frame)frame=requestAnimationFrame(paint)}
+ addEventListener('scroll',update,{passive:true})
+ function go(t){window.scrollTo({top:tour.offsetTop+distance()*t,behavior:'smooth'})}
+ stops.forEach(s=>s.onclick=()=>go(+s.dataset.stop))
+ enter.onclick=e=>{
+ if(!active||position>=.2+.74*.8)return
+ const A=.2,t=(position-A)/(1-A);e.preventDefault();go(position<A*.9?A:t<.18?A+.31*(1-A):t<.425?A+.554*(1-A):1)
+ }
+ function model(){
+ if(loaded||motion.matches||save)return
+ loaded=true
+ const s=document.createElement('script')
+ s.src='edificio.js';s.async=true;document.body.append(s)
+ }
+ function mode(){
+ const wasActive=active,oldTop=stage.getBoundingClientRect().top,below=tour.getBoundingClientRect().bottom<=innerHeight+1&&scrollY>0
+ active=!!draw&&!motion.matches&&!save&&innerHeight>=560
+ document.documentElement.classList.toggle('tour',active)
+ if(wasActive!==active&&below&&stage.getBoundingClientRect().top!==oldTop)scrollBy(0,stage.getBoundingClientRect().top-oldTop)
+ if(!active){
+ if(frame)cancelAnimationFrame(frame)
+ frame=0;show(copy,1);pass.hidden=true
+ enter.querySelector('span').textContent='Esplora gli impianti'
+ }else{
+ position=clamp(-tour.getBoundingClientRect().top/distance())
+ update()
+ }
+ }
+ // il modello dell'edificio si osserva solo dopo che la visita ha dato alla pagina la sua lunghezza
+ let watching=false
+ function observeModel(){if(watching)return;watching=true;new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))model()},{rootMargin:'500px'}).observe(stage)}
+ function configure(){
+ mode()
+ if(motion.matches||save||innerHeight<560){observeModel();return}
+ if(draw||inFlight)return
+ inFlight=true
+ const s=document.createElement('script')
+ s.src='visita.js'
+ s.onload=async()=>{
+ try{draw=await Visita.build(canvas);mode()}catch{draw=null;mode()}
+ observeModel()
+ }
+ const later=window.requestIdleCallback||(f=>setTimeout(f,600))
+ later(()=>document.body.append(s),{timeout:1500})
+ }
+ canvas.addEventListener('webglcontextlost',()=>{draw=null;mode()})
+ motion.addEventListener('change',configure)
+ addEventListener('resize',mode)
+ configure()
+}
+
+

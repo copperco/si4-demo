@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="it" data-type="service"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><script>document.documentElement.classList.add("enabled")</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Contatti | Si4 S.r.l.</title><meta name="description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><link rel="canonical" href="https://www.si4.it/contatti.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Si4 S.r.l."><meta property="og:url" content="https://copperco.github.io/si4-demo/contatti.html"><meta property="og:title" content="Contatti | Si4 S.r.l."><meta property="og:description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><meta property="og:image" content="https://copperco.github.io/si4-demo/og-contatti.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#0b1c2e"><link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css"></head>
+<body class="page4"><a class="skip" href="#main">Vai al contenuto</a><header><div class="wrap"><a class="brand" aria-label="Si4 Home" href="index.html">Si:4</a><button class="toggle" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principale"><a href="index.html" >Home</a><a href="chi-siamo.html" >Chi siamo</a><a href="business.html" >Business</a><a href="educational.html" >Educational</a><a href="lavori.html" >Lavori</a><a href="contatti.html" aria-current="page">Contatti<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></div></header>
+<main id="main"><section class="cover contact" style="--art:url(atrio.webp)"><div class="wrap">
+<h1>Parliamo del tuo progetto<span>.</span></h1>
+<p>Raccontaci dove si svolgerà il lavoro e che cosa vuoi realizzare. Se preferisci, scrivici o chiamaci direttamente.</p>
+<div class="direct"><a href="mailto:info@si4.it">info@si4.it</a><a href="tel:+390815571622">081 5571622</a></div>
+<dl class="where"><div><dt>Sede legale</dt><dd>Via Grande degli Orefici 14, Napoli</dd></div><div><dt>Sede operativa</dt><dd>Centro Direzionale, Isola A3, Napoli</dd></div><div><dt>PEC</dt><dd><a href="mailto:si4@pec.it">si4@pec.it</a></dd></div></dl><p class="where-note">Lavoriamo in tutta Italia.</p></div></section>
+<section class="paper formwrap"><div class="wrap">
+<h2>Scrivici<span>.</span></h2>
+<form class="contact-form" novalidate data-endpoint="" action="mailto:info@si4.it" method="post">
+<div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
+<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+<div class="field"><label for="f-ente">Ente, azienda o scuola <span class="opt">(facoltativo)</span></label><input id="f-ente" name="ente" autocomplete="organization"></div>
+<fieldset class="field"><legend>Chi sei</legend><div class="choice" role="radiogroup" aria-describedby="e-tipo">
+<label><input type="radio" name="tipo" value="business" required> Ente o impresa</label>
+<label><input type="radio" name="tipo" value="scuola"> Scuola</label></div><p class="err" id="e-tipo"></p></fieldset>
+<div class="field"><label for="f-servizio">Servizio di interesse</label><select id="f-servizio" name="servizio">
+<option value="">Non lo so ancora</option>
+<optgroup label="Enti e imprese"><option value="reti-telecomunicazioni">Reti e telecomunicazioni</option><option value="energia-smart-building">Energia e Smart Building</option><option value="edilizia-impianti">Edilizia e impianti</option><option value="project-management">Project management</option><option value="allestimenti-tecnici">Allestimenti tecnici</option></optgroup>
+<optgroup label="Scuole"><option value="ambienti-apprendimento">Ambienti di apprendimento</option><option value="laboratori">Laboratori</option><option value="reti-infrastrutture-digitali">Reti e infrastrutture digitali</option><option value="sostenibilita-edugreen">Sostenibilità ed EduGreen</option><option value="formazione">Formazione</option></optgroup></select></div>
+<div class="field wide"><label for="f-msg">Messaggio</label><textarea id="f-msg" name="messaggio" rows="6" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+<div class="hp" aria-hidden="true"><label for="f-sito">Non compilare</label><input id="f-sito" name="sito" tabindex="-1" autocomplete="off"></div>
+<div class="field wide check"><label><input type="checkbox" name="privacy" required aria-describedby="e-privacy"><span>Ho letto l’<a href="privacy.html">informativa sulla privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label><p class="err" id="e-privacy"></p></div>
+<div class="wide send"><button class="cta" type="submit">Invia il messaggio<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><p class="status" role="status" aria-live="polite"></p></div>
+</form></div></section>
+<script>(()=>{
+const f=document.querySelector('.contact-form');if(!f)return
+const map={"reti-telecomunicazioni":"business","energia-smart-building":"business","edilizia-impianti":"business","project-management":"business","allestimenti-tecnici":"business","ambienti-apprendimento":"scuola","laboratori":"scuola","reti-infrastrutture-digitali":"scuola","sostenibilita-edugreen":"scuola","formazione":"scuola","business":"business","educational":"scuola"}
+const q=new URLSearchParams(location.search).get('servizio')
+if(q&&map[q]){f.tipo.value=map[q];if(f.servizio.querySelector('option[value="'+q+'"]'))f.servizio.value=q}
+const st=f.querySelector('.status'),btn=f.querySelector('[type=submit]')
+const rules=[['nome',v=>v.trim().length>1,'Scrivi il tuo nome.'],['email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),'Scrivi un indirizzo email valido, per esempio nome@dominio.it.'],
+['tipo',v=>!!v,'Scegli se scrivi per un ente o impresa o per una scuola.'],['messaggio',v=>v.trim().length>9,'Scrivi qualche riga sul progetto.'],['privacy',(v,el)=>el.checked,'Serve il consenso per poterti rispondere.']]
+const err={nome:'e-nome',email:'e-email',tipo:'e-tipo',messaggio:'e-msg',privacy:'e-privacy'}
+function check(name){const r=rules.find(x=>x[0]===name);const el=f.elements[name];const first=el.length&&!el.tagName?el[0]:el
+ const ok=r[1](el.value||'',first);document.getElementById(err[name]).textContent=ok?'':r[2]
+ ;(el.length&&!el.tagName?[...el]:[el]).forEach(e=>e.setAttribute('aria-invalid',!ok));return ok}
+for(const [n] of rules){const el=f.elements[n];(el.length&&!el.tagName?[...el]:[el]).forEach(e=>e.addEventListener(e.type==='text'||e.tagName==='TEXTAREA'||e.type==='email'?'blur':'change',()=>{if(e.getAttribute('aria-invalid'))check(n)}))}
+f.addEventListener('submit',async e=>{e.preventDefault();st.textContent=''
+ const bad=rules.map(r=>r[0]).filter(n=>!check(n))
+ if(bad.length){const el=f.elements[bad[0]];(el.length&&!el.tagName?el[0]:el).focus();st.textContent=bad.length===1?'C’è un campo da correggere.':'Ci sono '+bad.length+' campi da correggere.';return}
+ if(f.sito.value)return
+ const data=new FormData(f),sv=f.servizio.selectedOptions[0].text
+ const endpoint=f.dataset.endpoint
+ if(endpoint){btn.disabled=true;st.textContent='Invio in corso…'
+  try{const r=await fetch(endpoint,{method:'POST',body:data,headers:{Accept:'application/json'}});if(!r.ok)throw 0
+   f.reset();st.textContent='Messaggio inviato. Ti rispondiamo all’indirizzo che hai indicato.'}
+  catch{st.textContent='Non siamo riusciti a inviare il messaggio. Riprova o scrivi a info@si4.it.'}
+  btn.disabled=false;return}
+ const subject='Richiesta dal sito: '+(f.servizio.value?sv:(f.tipo.value==='scuola'?'scuola':'ente o impresa'))
+ const body=['Nome: '+data.get('nome'),'Email: '+data.get('email'),'Ente/azienda/scuola: '+(data.get('ente')||'-'),'Servizio: '+sv,'',data.get('messaggio')].join('\n')
+ location.href='mailto:info@si4.it?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
+ st.textContent='Si è aperto il tuo programma di posta con il messaggio già scritto: controllalo e premi Invia.'})
+})()</script></main><footer><div class="wrap"><div class="closing"><a href="index.html">Torna alla home</a></div><div class="legal"><strong>Si4 S.r.l.</strong><span>P. IVA 06557471213</span><a href="mailto:info@si4.it">info@si4.it</a><a href="tel:+390815571622">081 5571622</a><a href="privacy.html">Privacy</a></div><small>Viste 3D e immagini illustrative. Fotografie: Unsplash e immagini generate con IA.</small></div></footer><script>const menu=document.querySelector('.toggle'), nav=document.querySelector('nav')
+function expand(open){
+ nav.classList.toggle('open',open)
+ menu.setAttribute('aria-expanded',open)
+ menu.textContent=open?'Chiudi':'Menu'
+}
+menu.hidden=false
+const phone=matchMedia('(max-width:760px)')
+function resize(){menu.hidden=!phone.matches; expand(false)}
+phone.addEventListener('change',resize)
+resize()
+document.body.classList.add('js')
+menu.onclick=()=>expand(!nav.classList.contains('open'))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}})
+for(const type of ['click','focusin'])document.addEventListener(type,e=>{if(!e.target.closest('header'))expand(false)})
+const group=document.querySelector('.controls')
+if(group){
+ const buttons=group.querySelectorAll('button'), layers=document.querySelectorAll('.layer')
+ const stage=document.querySelector('.stage'),reset=document.querySelector('.reset')
+ const notes=['I cavi collegano le postazioni dell’aula agli apparati di rete.','Dai quadri partono le linee che alimentano le luci e le apparecchiature.','I canali distribuiscono l’aria trattata negli ambienti.']
+ function show(i){
+ stage.dispatchEvent(new CustomEvent('piano',{detail:i}))
+ buttons.forEach((item,j)=>{
+ item.setAttribute('aria-pressed',i===j)
+ layers[j].classList.toggle('dim',i!==-1&&i!==j)
+ layers[j].classList.toggle('selected',i===j)
+ })
+ document.querySelector('.readout').textContent=notes[i]||''
+ reset.hidden=i===-1
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>show(b.getAttribute('aria-pressed')==='true'?-1:i))
+ reset.onclick=()=>{group.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});show(-1)}
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!reset.hidden)reset.click()})
+ group.hidden=false
+ const plan=new URLSearchParams(location.search).get('piano')
+ if(plan!==null&&/^[012]$/.test(plan))show(Number(plan))
+}
+
+if(group){
+ const hero=document.querySelector('.hero'),tour=document.querySelector('.journey'),canvas=hero.querySelector('.walk')
+ const copy=hero.querySelector('.copy'),chapters=[...hero.querySelectorAll('.chapter')]
+ const stage=document.querySelector('.stage'),enter=hero.querySelector('.enter'),pass=hero.querySelector('.pass')
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),save=navigator.connection?.saveData||/(^|-)2g|3g/.test(navigator.connection?.effectiveType||'')||(navigator.deviceMemory||8)<3
+ const stops=[...hero.querySelectorAll('[data-stop]')]
+ const modal=document.querySelector('dialog'),film=modal.querySelector('video'),watch=hero.querySelector('.watch')
+ watch.hidden=false
+ watch.onclick=()=>{modal.showModal();film.currentTime=0;film.play().catch(()=>{})}
+ modal.querySelector('.close').onclick=()=>modal.close()
+ modal.onclose=()=>film.pause()
+ const clamp=x=>Math.min(1,Math.max(0,x))
+ const ease=x=>clamp(x)**2*(3-2*clamp(x))
+ let draw,loaded=false,inFlight=false,frame=0,position=0,last=0,active=false
+ function distance(){return tour.offsetHeight-hero.offsetHeight}
+ function show(el,a){
+ el.style.opacity=a;el.style.transform='translateY('+((1-a)*12)+'px)'
+ el.inert=a<.2
+ }
+ function paint(now){
+ frame=0
+ if(!active)return
+ const dest=clamp(-tour.getBoundingClientRect().top/Math.max(1,distance()))
+ if(dest===1&&position===1&&tour.getBoundingClientRect().bottom<0)return
+ const diff=dest-position
+ const dt=Math.max(8,Math.min(60,now-last));last=now
+ position=Math.abs(diff)<.00025||Math.abs(diff)>.46?dest:position+diff*(1-Math.exp(-dt/86))
+ draw(position)
+ // u: percorso intero; i primi A sono la strada, t è la visita originale nell'edificio
+ const u=position,A=.2,t=(u-A)/(1-A)
+ const idx=u<A*.9?0:t<.18?1:t<.425?2:t<.74?3:4
+ show(copy,1-ease((u-.03)/.05))
+ show(chapters[0],ease((u-.085)/.035)*(1-ease((u-.17)/.03)))
+ show(chapters[1],ease((t-.17)/.075)*(1-ease((t-.355)/.07)))
+ show(chapters[2],ease((t-.422)/.07)*(1-ease((t-.67)/.074)))
+ show(chapters[3],ease((t-.748)/.09))
+ stops.forEach((s,i)=>s.setAttribute('aria-pressed',idx===i))
+ pass.hidden=u<.06||t>.97
+ enter.querySelector('span').textContent=['Vai all’edificio','Entra nell’edificio','Vai agli impianti','Entra in aula','Esplora la sezione'][idx]
+ hero.style.setProperty('--pos',(u*100)+'%')
+ if(dest!==position)update()
+ }
+ function update(){if(active&&!frame)frame=requestAnimationFrame(paint)}
+ addEventListener('scroll',update,{passive:true})
+ function go(t){window.scrollTo({top:tour.offsetTop+distance()*t,behavior:'smooth'})}
+ stops.forEach(s=>s.onclick=()=>go(+s.dataset.stop))
+ enter.onclick=e=>{
+ if(!active||position>=.2+.74*.8)return
+ const A=.2,t=(position-A)/(1-A);e.preventDefault();go(position<A*.9?A:t<.18?A+.31*(1-A):t<.425?A+.554*(1-A):1)
+ }
+ function model(){
+ if(loaded||motion.matches||save)return
+ loaded=true
+ const s=document.createElement('script')
+ s.src='edificio.js';s.async=true;document.body.append(s)
+ }
+ function mode(){
+ const wasActive=active,oldTop=stage.getBoundingClientRect().top,below=tour.getBoundingClientRect().bottom<=innerHeight+1&&scrollY>0
+ active=!!draw&&!motion.matches&&!save&&innerHeight>=560
+ document.documentElement.classList.toggle('tour',active)
+ if(wasActive!==active&&below&&stage.getBoundingClientRect().top!==oldTop)scrollBy(0,stage.getBoundingClientRect().top-oldTop)
+ if(!active){
+ if(frame)cancelAnimationFrame(frame)
+ frame=0;show(copy,1);pass.hidden=true
+ enter.querySelector('span').textContent='Esplora gli impianti'
+ }else{
+ position=clamp(-tour.getBoundingClientRect().top/distance())
+ update()
+ }
+ }
+ // il modello dell'edificio si osserva solo dopo che la visita ha dato alla pagina la sua lunghezza
+ let watching=false
+ function observeModel(){if(watching)return;watching=true;new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))model()},{rootMargin:'500px'}).observe(stage)}
+ function configure(){
+ mode()
+ if(motion.matches||save||innerHeight<560){observeModel();return}
+ if(draw||inFlight)return
+ inFlight=true
+ const s=document.createElement('script')
+ s.src='visita.js'
+ s.onload=async()=>{
+ try{draw=await Visita.build(canvas);mode()}catch{draw=null;mode()}
+ observeModel()
+ }
+ const later=window.requestIdleCallback||(f=>setTimeout(f,600))
+ later(()=>document.body.append(s),{timeout:1500})
+ }
+ canvas.addEventListener('webglcontextlost',()=>{draw=null;mode()})
+ motion.addEventListener('change',configure)
+ addEventListener('resize',mode)
+ configure()
+}
+
+
+</script></body></html>
