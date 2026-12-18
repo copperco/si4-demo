@@ -656,7 +656,11 @@ header{background:#071823}
 .tour .movie,.enabled:not(.tour) .movie{background:#091820 url(visita-inizio.webp) 66% center/cover}
 @media(max-width:760px){.tour .movie,.enabled:not(.tour) .movie,.movie{background-image:url(visita-inizio-mobile.webp)}}
 
-/* la scena 3D entra in dissolvenza sopra l'immagine iniziale */
-.walk{opacity:0;transition:opacity .7s cubic-bezier(.23,1,.32,1)}
-.walk.lit{opacity:1}
-@media(prefers-reduced-motion:reduce){.walk{transition:none}}
+/* mentre la visita si carica: fondo scuro, nessuna immagine ferma */
+.attesa .movie,.attesa.tour .movie{background:#0d1922}
+
+/* la visita parte direttamente: nessuna immagine ferma prima del 3D.
+   L'immagine resta solo dove il 3D non parte (movimento ridotto, risparmio dati, errore). */
+.enabled .movie,.enabled .tour .movie,.tour .movie{background:#0d1922}
+.enabled.ferma .movie{background:#091820 url(visita-inizio.webp) 66% center/cover}
+@media(max-width:760px){.enabled.ferma .movie{background-image:url(visita-inizio-mobile.webp)}}

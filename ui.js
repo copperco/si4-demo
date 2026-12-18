@@ -127,18 +127,22 @@ if(group){
  function observeModel(){if(watching)return;watching=true;new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))model()},{rootMargin:'500px'}).observe(stage)}
  function configure(){
  // mentre la scena si scarica la pagina resta com'è (niente cambio della barra), poi la scena entra in dissolvenza
- if(motion.matches||save||innerHeight<560){mode();observeModel();return}
+ if(motion.matches||save||innerHeight<560){document.documentElement.classList.add('ferma');mode();observeModel();return}
  if(draw||inFlight){mode();return}
  inFlight=true
+ // durante il caricamento niente immagine ferma: solo il fondo scuro, poi la scena entra in dissolvenza
+ const root=document.documentElement;root.classList.add('attesa')
+ const still=()=>root.classList.remove('attesa')
  const s=document.createElement('script')
  s.src='viaggio.js'
+ s.onerror=()=>{still();root.classList.add('ferma');mode()}
  s.onload=async()=>{
- try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode();requestAnimationFrame(()=>canvas.classList.add('lit'))}catch{draw=null;mode()}
+ try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode();still()}catch{draw=null;still();root.classList.add('ferma');mode()}
  observeModel()
  }
  document.body.append(s)
  }
- canvas.addEventListener('webglcontextlost',()=>{draw=null;mode()})
+ canvas.addEventListener('webglcontextlost',()=>{draw=null;document.documentElement.classList.add('ferma');mode()})
  motion.addEventListener('change',configure)
  addEventListener('resize',mode)
  configure()
