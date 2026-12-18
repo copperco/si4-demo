@@ -212,7 +212,7 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:370px){.enter,.watch,.stops button{font-size:11px}}
 
 
-@media(prefers-reduced-motion:no-preference){.enabled:not(.tour) .movie{background-image:url(esterno.webp)}}
+@media(prefers-reduced-motion:no-preference){.enabled:not(.tour) .movie{background-image:url(visita-inizio.webp)}}
 @media(min-width:761px) and (max-width:950px){.hero h1{font-size:5.6vw}}
 @media(min-width:1000px){.tour .hero:after{background:linear-gradient(0deg,#020f1df5 0%,#04142456 32%,transparent 63%),linear-gradient(90deg,#0311209c,transparent 68%)}}
 @media(max-height:700px){.tour .chapter h2{margin:8px 0}.tour .story{bottom:112px}.chapter a{margin-top:5px}}

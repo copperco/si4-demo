@@ -49,7 +49,8 @@ if(group){
  modal.onclose=()=>film.pause()
  const clamp=x=>Math.min(1,Math.max(0,x))
  const ease=x=>clamp(x)**2*(3-2*clamp(x))
- let draw,loaded=false,inFlight=false,frame=0,position=0,last=0,active=false
+ let draw,loaded=false,inFlight=false,frame=0,position=0,last=0,active=false,beginning=0
+ const startClock=performance.now()/1000
  function distance(){return tour.offsetHeight-hero.offsetHeight}
  function show(el,a){
  el.style.opacity=a;el.style.transform='translateY('+((1-a)*12)+'px)'
@@ -65,7 +66,9 @@ if(group){
  position=Math.abs(diff)<.00025||Math.abs(diff)>.46?dest:position+diff*(1-Math.exp(-dt/86))
  // scena di Codex: progress 0–.84 è la visita fino al laboratorio (dopo c'è la sezione, che qui non usiamo)
  const u=position,t=u
- draw(.84*u,innerWidth<760,now/1000,0,-1)
+ // avvio come in Codex: per 3,1 secondi la camera avanza appena e la macchina parte
+ const compact=innerWidth<760
+ if(beginning&&dest===0&&now-beginning<3100){draw(.017*ease((now-beginning)/3100),compact,now/1000-startClock);update()}else{beginning=0;draw(.017+.823*u,compact,now/1000-startClock)}
  const idx=t<.129?0:t<.36?1:t<.565?2:t<.832?3:4
  show(copy,1-ease((t-.05)/.07))
  show(chapters[0],ease((t-.132)/.049)*(1-ease((t-.286)/.05)))
@@ -117,7 +120,7 @@ if(group){
  const s=document.createElement('script')
  s.src='viaggio.js'
  s.onload=async()=>{
- try{draw=await Passeggiata.build(canvas);mode()}catch{draw=null;mode()}
+ try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode()}catch{draw=null;mode()}
  observeModel()
  }
  const later=window.requestIdleCallback||(f=>setTimeout(f,600))
