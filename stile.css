@@ -655,3 +655,8 @@ header{background:#071823}
 /* immagine iniziale sotto la scena finché il 3D non è pronto, come in Codex */
 .tour .movie,.enabled:not(.tour) .movie{background:#091820 url(visita-inizio.webp) 66% center/cover}
 @media(max-width:760px){.tour .movie,.enabled:not(.tour) .movie,.movie{background-image:url(visita-inizio-mobile.webp)}}
+
+/* la scena 3D entra in dissolvenza sopra l'immagine iniziale */
+.walk{opacity:0;transition:opacity .7s cubic-bezier(.23,1,.32,1)}
+.walk.lit{opacity:1}
+@media(prefers-reduced-motion:reduce){.walk{transition:none}}

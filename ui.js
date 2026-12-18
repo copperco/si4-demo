@@ -102,8 +102,8 @@ if(group){
  clearInterval(timer)
  if(active&&!document.hidden&&!modal.open)timer=setInterval(()=>{
  const p=.823*position/.983
- if((p<.245||p>.45&&p<.64)&&tour.getBoundingClientRect().bottom>0&&performance.now()-last>65)update()
- },compactNow()?160:85)
+ if((p<.245||p>.45&&p<.64)&&tour.getBoundingClientRect().bottom>0&&performance.now()-last>28)update()
+ },compactNow()?50:33)
  }
  document.addEventListener('visibilitychange',ambient)
  modal.addEventListener('close',ambient)
@@ -126,14 +126,14 @@ if(group){
  let watching=false
  function observeModel(){if(watching)return;watching=true;new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))model()},{rootMargin:'500px'}).observe(stage)}
  function configure(){
- mode()
- if(motion.matches||save||innerHeight<560){observeModel();return}
- if(draw||inFlight)return
+ // mentre la scena si scarica la pagina resta com'è (niente cambio della barra), poi la scena entra in dissolvenza
+ if(motion.matches||save||innerHeight<560){mode();observeModel();return}
+ if(draw||inFlight){mode();return}
  inFlight=true
  const s=document.createElement('script')
  s.src='viaggio.js'
  s.onload=async()=>{
- try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode()}catch{draw=null;mode()}
+ try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode();requestAnimationFrame(()=>canvas.classList.add('lit'))}catch{draw=null;mode()}
  observeModel()
  }
  document.body.append(s)

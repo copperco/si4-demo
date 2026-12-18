@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-type="service"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><script>document.documentElement.classList.add("enabled")</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Reti e impianti per enti, scuole e imprese | Si4 S.r.l.</title><meta name="description" content="Società di ingegneria a Napoli: reti, impianti, edilizia, energia e project management per imprese, enti e scuole, in tutta Italia."><link rel="canonical" href="https://www.si4.it/"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Si4 S.r.l."><meta property="og:url" content="https://copperco.github.io/si4-demo/"><meta property="og:title" content="Reti e impianti per enti, scuole e imprese | Si4 S.r.l."><meta property="og:description" content="Società di ingegneria a Napoli: reti, impianti, edilizia, energia e project management per imprese, enti e scuole, in tutta Italia."><meta property="og:image" content="https://copperco.github.io/si4-demo/og-index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#0b1c2e"><link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=6d788097"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Si4 S.r.l.","description":"Società di ingegneria con sede a Napoli: reti, impianti, edilizia, energia, project management e servizi per la scuola in tutta Italia.","email":"info@si4.it","telephone":"+39 081 5571622","vatID":"IT06557471213","areaServed":"IT","address":{"@type":"PostalAddress","streetAddress":"Via Grande degli Orefici 14","addressLocality":"Napoli","addressCountry":"IT"}}</script></head>
+<html lang="it" data-type="service"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><script>document.documentElement.classList.add("enabled")</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Reti e impianti per enti, scuole e imprese | Si4 S.r.l.</title><meta name="description" content="Società di ingegneria a Napoli: reti, impianti, edilizia, energia e project management per imprese, enti e scuole, in tutta Italia."><link rel="canonical" href="https://www.si4.it/"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Si4 S.r.l."><meta property="og:url" content="https://copperco.github.io/si4-demo/"><meta property="og:title" content="Reti e impianti per enti, scuole e imprese | Si4 S.r.l."><meta property="og:description" content="Società di ingegneria a Napoli: reti, impianti, edilizia, energia e project management per imprese, enti e scuole, in tutta Italia."><meta property="og:image" content="https://copperco.github.io/si4-demo/og-index.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#0b1c2e"><link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=94453dc0"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Si4 S.r.l.","description":"Società di ingegneria con sede a Napoli: reti, impianti, edilizia, energia, project management e servizi per la scuola in tutta Italia.","email":"info@si4.it","telephone":"+39 081 5571622","vatID":"IT06557471213","areaServed":"IT","address":{"@type":"PostalAddress","streetAddress":"Via Grande degli Orefici 14","addressLocality":"Napoli","addressCountry":"IT"}}</script></head>
 <body class="page0"><a class="skip" href="#main">Vai al contenuto</a><header><div class="wrap"><a class="brand" aria-label="Si4 Home" href="index.html">Si:4</a><button class="toggle" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principale"><a href="index.html" aria-current="page">Home</a><a href="chi-siamo.html" >Chi siamo</a><a href="business.html" >Business</a><a href="educational.html" >Educational</a><a href="lavori.html" >Lavori</a><a href="contatti.html" >Contatti<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></div></header>
 <main id="main"><div class="journey"><section class="hero">
 <div class="movie" role="img" aria-label="Strada illustrativa al tramonto: la dorsale di rete si illumina sotto la strada fino all’edificio. La visita prosegue nell’edificio, attraverso l’atrio e gli impianti, fino a un laboratorio."><canvas class="walk" aria-hidden="true"></canvas></div>
@@ -135,8 +135,8 @@ if(group){
  clearInterval(timer)
  if(active&&!document.hidden&&!modal.open)timer=setInterval(()=>{
  const p=.823*position/.983
- if((p<.245||p>.45&&p<.64)&&tour.getBoundingClientRect().bottom>0&&performance.now()-last>65)update()
- },compactNow()?160:85)
+ if((p<.245||p>.45&&p<.64)&&tour.getBoundingClientRect().bottom>0&&performance.now()-last>28)update()
+ },compactNow()?50:33)
  }
  document.addEventListener('visibilitychange',ambient)
  modal.addEventListener('close',ambient)
@@ -159,14 +159,14 @@ if(group){
  let watching=false
  function observeModel(){if(watching)return;watching=true;new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))model()},{rootMargin:'500px'}).observe(stage)}
  function configure(){
- mode()
- if(motion.matches||save||innerHeight<560){observeModel();return}
- if(draw||inFlight)return
+ // mentre la scena si scarica la pagina resta com'è (niente cambio della barra), poi la scena entra in dissolvenza
+ if(motion.matches||save||innerHeight<560){mode();observeModel();return}
+ if(draw||inFlight){mode();return}
  inFlight=true
  const s=document.createElement('script')
  s.src='viaggio.js'
  s.onload=async()=>{
- try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode()}catch{draw=null;mode()}
+ try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode();requestAnimationFrame(()=>canvas.classList.add('lit'))}catch{draw=null;mode()}
  observeModel()
  }
  document.body.append(s)
