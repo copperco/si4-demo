@@ -62,8 +62,8 @@ if(group){
  const dest=clamp(-tour.getBoundingClientRect().top/Math.max(1,distance()))
  if(dest===1&&position===1&&tour.getBoundingClientRect().bottom<0)return
  const diff=dest-position
- const dt=Math.max(8,Math.min(60,now-last));last=now
- position=Math.abs(diff)<.00025||Math.abs(diff)>.46?dest:position+diff*(1-Math.exp(-dt/86))
+ const dt=Math.max(8,Math.min(140,now-last));last=now
+ position=Math.abs(diff)<.00025||Math.abs(diff)>.96?dest:position+diff*(1-Math.exp(-dt/86))
  // scena di Codex: progress 0–.84 è la visita fino al laboratorio (dopo c'è la sezione, che qui non usiamo)
  const u=position,t=u
  // avvio come in Codex: per 3,1 secondi la camera avanza appena e la macchina parte
@@ -95,10 +95,23 @@ if(group){
  const s=document.createElement('script')
  s.src='edificio.js';s.async=true;document.body.append(s)
  }
+ // come in Codex: la scena resta viva (macchina, luci, cielo) anche senza scorrere
+ let timer=0
+ const compactNow=()=>innerWidth<760
+ function ambient(){
+ clearInterval(timer)
+ if(active&&!document.hidden&&!modal.open)timer=setInterval(()=>{
+ const p=.823*position/.983
+ if((p<.245||p>.45&&p<.64)&&tour.getBoundingClientRect().bottom>0&&performance.now()-last>65)update()
+ },compactNow()?160:85)
+ }
+ document.addEventListener('visibilitychange',ambient)
+ modal.addEventListener('close',ambient)
+ watch.addEventListener('click',ambient)
  function mode(){
  const wasActive=active,oldTop=stage.getBoundingClientRect().top,below=tour.getBoundingClientRect().bottom<=innerHeight+1&&scrollY>0
  active=!!draw&&!motion.matches&&!save&&innerHeight>=560
- document.documentElement.classList.toggle('tour',active)
+ document.documentElement.classList.toggle('tour',active);ambient()
  if(wasActive!==active&&below&&stage.getBoundingClientRect().top!==oldTop)scrollBy(0,stage.getBoundingClientRect().top-oldTop)
  if(!active){
  if(frame)cancelAnimationFrame(frame)
@@ -123,8 +136,7 @@ if(group){
  try{draw=await Passeggiata.build(canvas);draw(0,innerWidth<760,0);beginning=performance.now();mode()}catch{draw=null;mode()}
  observeModel()
  }
- const later=window.requestIdleCallback||(f=>setTimeout(f,600))
- later(()=>document.body.append(s),{timeout:1500})
+ document.body.append(s)
  }
  canvas.addEventListener('webglcontextlost',()=>{draw=null;mode()})
  motion.addEventListener('change',configure)

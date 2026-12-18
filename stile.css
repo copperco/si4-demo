@@ -28,7 +28,7 @@ nav svg,.closing svg,.next svg{transform:rotate(-45deg)}
 .hero,.copy{min-height:max(670px,100svh)}
 .copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;padding:143px 0 max(125px,15svh)}
 .movie,.hero:after,.cover:before,.lab:before,.lab:after,.cover:after{position:absolute;inset:0;z-index:-3;content:''}
-.movie{background:url(campus.webp) 66% center/cover;transform-origin:73% 54%}
+.movie{background:url(visita-inizio.webp) 66% center/cover;transform-origin:73% 54%}
 
 
 .hero:after,.lab:after,.cover:after{z-index:-1;background:linear-gradient(0deg,#071823f2,#04141f75 38%,transparent 73%),linear-gradient(90deg,#0213258a,transparent 90%)}
@@ -651,3 +651,7 @@ header{background:#071823}
 .rail .job{scroll-snap-align:start;align-items:stretch}
 .rail:focus-visible{outline:2px solid #0b7285;outline-offset:-2px}
 @media(max-width:620px){.rail-nav{display:none}.rail{gap:18px}}
+
+/* immagine iniziale sotto la scena finché il 3D non è pronto, come in Codex */
+.tour .movie,.enabled:not(.tour) .movie{background:#091820 url(visita-inizio.webp) 66% center/cover}
+@media(max-width:760px){.tour .movie,.enabled:not(.tour) .movie,.movie{background-image:url(visita-inizio-mobile.webp)}}
