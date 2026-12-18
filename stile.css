@@ -611,3 +611,7 @@ header{background:#071823}
 .req{border-radius:0}
 .req-grid{gap:0;border-top:1px solid #ffffff2e;border-left:1px solid #ffffff2e}
 .req{border:0;border-right:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;background:transparent}
+.legalpage h2{font-size:clamp(26px,2.4vw,36px);margin:56px 0 16px}
+.credits{list-style:none;padding:0;margin:0;max-width:62em;font-size:15px;line-height:1.5}
+.credits li{padding:10px 0;border-top:1px solid #1f242c26}
+.legalpage a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
