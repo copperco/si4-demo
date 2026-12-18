@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
-:root{--ink:#071823;--accent:#77f2cd;--line:#c5d0d4}
+:root{--ink:#071823;--accent:#ffb43f;--line:#c5d0d4}
 body{margin:0;color:var(--ink);font:500 16px/1.5 Manrope,Arial,sans-serif;background:#f8f9f7}
 .wrap{width:min(88%,1550px);margin:auto}
 h1,h2,h3,p{margin:0}
@@ -33,7 +33,7 @@ nav svg,.closing svg,.next svg{transform:rotate(-45deg)}
 
 .hero:after,.lab:after,.cover:after{z-index:-1;background:linear-gradient(0deg,#071823f2,#04141f75 38%,transparent 73%),linear-gradient(90deg,#0213258a,transparent 90%)}
 .label,small{text-transform:uppercase;letter-spacing:.14em;font:650 12px/1.5 Manrope}
-.label{display:flex;align-items:center;gap:14px;color:#08765e}
+.label{display:flex;align-items:center;gap:14px;color:#0b7285}
 .label:before{content:'';width:40px;height:2px;background:currentColor}
 .hero .label,.cover .label,#impianti .label,.lab small{color:var(--accent)}
 .hero h1{font-size:clamp(50px,5.7vw,99px);margin:23px 0 34px;font-weight:720}
@@ -86,7 +86,7 @@ nav svg,.closing svg,.next svg{transform:rotate(-45deg)}
 .route img,.next img{width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;border-radius:5px}
 .route h3{font-size:clamp(46px,5.6vw,104px);letter-spacing:-.06em;margin:12px 0 20px}
 .route strong{display:flex;gap:16px;margin-top:28px;align-items:center}
-.route small,.entries small,.next small{color:#08765e}
+.route small,.entries small,.next small{color:#0b7285}
 .index{display:grid;grid-template-columns:39% 55%;gap:6%;align-items:start}
 .column{position:sticky;top:40px}
 .column h2{margin-bottom:40px}
@@ -106,7 +106,7 @@ footer{padding:6vw 0 35px}
 .legal{margin:5vw 0 18px;padding-top:24px;border-top:1px solid #ffffff40;gap:25px;flex-wrap:wrap}
 .legal span{margin-right:auto}
 footer small{color:#b4c6cf;letter-spacing:0;text-transform:none;font-weight:500}
-@media(hover:hover){nav a:hover,.actions a+a:hover,footer a:hover,.direct a:hover,.lab a:hover,.down:hover{color:var(--accent)}.cta:hover{background:#a9ffe6}.route:hover,.next:hover,summary:hover{color:#08765e}}
+@media(hover:hover){nav a:hover,.actions a+a:hover,footer a:hover,.direct a:hover,.lab a:hover,.down:hover{color:var(--accent)}}
 @media(max-width:940px){
 .index,.drawing{display:block}.column{position:static;margin-bottom:42px}
 .stage{width:min(100%,600px);margin:auto}
@@ -156,7 +156,7 @@ footer{padding-top:48px}.closing{font-size:34px}.closing svg{flex-shrink:0}
 .page3 article p{padding:0}
 .topics{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 30px}
 .topics a,.diagramLink{font-weight:650;border-bottom:1px solid var(--line)}
-.topics a:hover,.diagramLink{color:#08765e}
+.topics a:hover,.diagramLink{color:#0b7285}
 .diagramLink{margin:0 0 24px 46px}
 @media(max-width:760px){.diagramLink{margin-left:34px}.page3 article{margin-bottom:44px}}
 @media(prefers-reduced-motion:no-preference){.page3{scroll-behavior:smooth}}
@@ -225,7 +225,7 @@ html:has(dialog[open]){overflow:hidden}
 .hero .intro{max-width:46ch;margin:-14px 0 30px;font-size:clamp(16px,1.25vw,20px);color:#d5dde5;text-shadow:0 1px 6px #071823}
 .doors{gap:14px}
 .cta.alt{background:transparent;color:white;box-shadow:inset 0 0 0 1.5px var(--accent)}
-@media(hover:hover){.cta.alt:hover{background:#77f2cd1f;color:white}}
+@media(hover:hover){}
 .cta:active{transform:translateY(1px)}
 @media(max-width:760px){.hero .intro{margin:-8px 0 20px;font-size:15px}.doors{gap:10px}}
 .doors a+a svg{transform:none}
@@ -325,7 +325,7 @@ html:has(dialog[open]){overflow:hidden}
 
 /* ===== Educational (Claude): stessa tavola, fondo carta e accento ambra ===== */
 .page3 .cta{background:#ffbc80;color:var(--ink)}
-@media(hover:hover){.page3 .cta:hover{background:#ffd3a8}}
+@media(hover:hover){}
 .page3 h1 span,.page3 h2 span{color:#ffb43f}
 .paper{background-color:#f5f2ea;color:var(--ink);}
 .paper h1 span,.paper h2 span{color:#9a5b00}
@@ -664,3 +664,26 @@ header{background:#071823}
 .enabled .movie,.enabled .tour .movie,.tour .movie{background:#0d1922}
 .enabled.ferma .movie{background:#091820 url(visita-inizio.webp) 66% center/cover}
 @media(max-width:760px){.enabled.ferma .movie{background-image:url(visita-inizio-mobile.webp)}}
+
+/* ===== Coerenza tra le parti unite (Claude + Codex) ===== */
+/* 1. pulsante principale bianco su tutte le intestazioni scure, anche in Educational */
+.page3 .cover .cta,.page3 .hero .cta,.page3 .lab .cta,.page3 footer .cta{background:#fff;color:var(--ink)}
+/* 2. titoli: una misura per le pagine principali, una per servizi e lavori, una per le sezioni, una per le schede */
+.hero h1{font-weight:650}
+@media(min-width:761px){
+ .hero h1,.cover h1,.street h1,.jobs-cover h1{font-size:clamp(46px,5.4vw,96px)}
+ .svc h1,.job-hero h1{font-size:clamp(40px,4.6vw,84px)}
+ .home-jobs h2,.team h2,.reqs h2,.atelier h2{font-size:clamp(42px,5.1vw,90px)}
+ .svc-body h2,.job-body h2{font-size:clamp(30px,3vw,52px)}
+}
+.plate h3,.grid.small h3,.works h3,.job h3,.req h3,.page3 article h3{font-size:clamp(20px,1.7vw,25px)}
+/* 3. colore della pagina: azzurro in Business, ambra in Educational */
+.page3 .job-meta,.page3 .home-jobs h2 span{color:#8a5200}
+@media(hover:hover) and (pointer:fine){
+ .page2 .cta:hover{background:var(--cyan);color:var(--ink)}
+ .page2 .text-link:hover{border-color:var(--cyan)}
+}
+/* 4. link nel testo: un solo aspetto, sottolineato, cambia colore al passaggio */
+main p a:not([class]),main li a:not([class]),main dd a:not([class]){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;border:0}
+@media(hover:hover){main p a:not([class]):hover,main li a:not([class]):hover,main dd a:not([class]):hover{color:#0b7285}
+ .page3 main p a:not([class]):hover,.page3 main li a:not([class]):hover{color:#8a5200}}
