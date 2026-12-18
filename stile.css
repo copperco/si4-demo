@@ -640,3 +640,14 @@ header{background:#071823}
 .reqs-note{max-width:40em;margin:-36px 0 48px;font-size:14px;color:#e3b878}
 .req>p{font-style:italic}
 @media(max-width:620px){.reqs-note{margin:-20px 0 32px}}
+/* progetti della home: fila da scorrere */
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.rail-head .home-jobs-intro{margin-bottom:0}
+.rail-nav{display:flex;gap:10px}
+.rail-nav button{width:48px;height:48px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+@media (hover:hover) and (pointer:fine){.rail-nav button:hover{background:var(--ink);color:#fff}}
+.rail-nav button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.rail{--edge:max(6%,calc((100% - 1550px)/2));display:grid;grid-auto-flow:column;grid-auto-columns:min(400px,78vw);gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding:40px var(--edge) 12px;margin-bottom:28px;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rail .job{scroll-snap-align:start;align-items:stretch}
+.rail:focus-visible{outline:2px solid #0b7285;outline-offset:-2px}
+@media(max-width:620px){.rail-nav{display:none}.rail{gap:18px}}
