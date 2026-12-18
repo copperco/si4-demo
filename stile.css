@@ -615,3 +615,28 @@ header{background:#071823}
 .credits{list-style:none;padding:0;margin:0;max-width:62em;font-size:15px;line-height:1.5}
 .credits li{padding:10px 0;border-top:1px solid #1f242c26}
 .legalpage a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.contact-form .hint{font-size:15px;color:#4a525d;margin:0 0 8px}
+.contact-form .context{grid-column:1/-1;margin:0;padding:14px 18px;border-left:3px solid #b06d00;background:#fff1dc;font-weight:650}
+.contact-form ::placeholder{color:#6b7280}
+.formwrap h2{margin-bottom:max(4vw,32px)}
+/* classe da configurare */
+.atelier{padding:8vw 0;border-bottom:1px solid #1f242c26}
+.roomgrid{display:grid;grid-template-columns:40% 56%;column-gap:4%;grid-template-areas:"a s" "b s";align-items:center}.roomgrid .ra{grid-area:a;align-self:end}.roomgrid .rb{grid-area:b;align-self:start}.roomgrid .room{grid-area:s}
+.atelier h2{font-size:clamp(38px,4.4vw,76px);margin-bottom:20px}
+.atelier .lead{max-width:30em;color:#4a525d}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 20px}
+.modes button{min-height:44px;padding:0 16px;border:1.5px solid #1f242c40;border-radius:3px;background:transparent;font:650 15px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.modes button:not([aria-pressed=true]):hover{border-color:var(--ink)}}
+#lesson{min-height:3.2em;max-width:30em;margin-bottom:24px}
+.atelier .room{width:100%;height:auto;overflow:visible}
+.desk{transition:transform .6s cubic-bezier(.23,1,.32,1),opacity .25s}
+.desk .kit,.desk .arm,#projection{transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){.desk,.desk .kit,.desk .arm,#projection{transition:none}}
+@media(max-width:900px){.roomgrid{grid-template-columns:1fr;grid-template-areas:"a" "s" "b";row-gap:20px}.atelier{padding:64px 0}.modes button{padding:0 12px;font-size:14px}}
+/* segnaposto discreti: visibili ma non urlati */
+.tbd{font:500 13px/1.5 var(--mono);color:#8a5a12;background:none;border:0;border-bottom:1px dashed #b06d0099;padding:0 0 1px;border-radius:0}
+.cover .tbd,.reqs .tbd,.svc .tbd{color:#e3b878;border-color:#e3b87880}
+.reqs-note{max-width:40em;margin:-36px 0 48px;font-size:14px;color:#e3b878}
+.req>p{font-style:italic}
+@media(max-width:620px){.reqs-note{margin:-20px 0 32px}}

@@ -1,37 +1,49 @@
 <!doctype html>
-<html lang="it" data-type="service"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><script>document.documentElement.classList.add("enabled")</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Contatti | Si4 S.r.l.</title><meta name="description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><link rel="canonical" href="https://www.si4.it/contatti.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Si4 S.r.l."><meta property="og:url" content="https://copperco.github.io/si4-demo/contatti.html"><meta property="og:title" content="Contatti | Si4 S.r.l."><meta property="og:description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><meta property="og:image" content="https://copperco.github.io/si4-demo/og-contatti.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#0b1c2e"><link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=a763b52e"></head>
+<html lang="it" data-type="service"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><script>document.documentElement.classList.add("enabled")</script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Contatti | Si4 S.r.l.</title><meta name="description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><link rel="canonical" href="https://www.si4.it/contatti.html"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Si4 S.r.l."><meta property="og:url" content="https://copperco.github.io/si4-demo/contatti.html"><meta property="og:title" content="Contatti | Si4 S.r.l."><meta property="og:description" content="Scrivici o chiamaci. Indicaci dove si svolgerà il progetto e che cosa vuoi realizzare."><meta property="og:image" content="https://copperco.github.io/si4-demo/og-contatti.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="page-type" content="service"><meta name="site-kind" content="other"><meta name="theme-color" content="#0b1c2e"><link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css?v=b52030ea"></head>
 <body class="page4"><a class="skip" href="#main">Vai al contenuto</a><header><div class="wrap"><a class="brand" aria-label="Si4 Home" href="index.html">Si:4</a><button class="toggle" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Principale"><a href="index.html" >Home</a><a href="chi-siamo.html" >Chi siamo</a><a href="business.html" >Business</a><a href="educational.html" >Educational</a><a href="lavori.html" >Lavori</a><a href="contatti.html" aria-current="page">Contatti<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></nav></div></header>
 <main id="main"><section class="cover contact" style="--art:url(atrio.webp)"><div class="wrap">
 <h1>Parliamo del tuo progetto</h1>
 <p>Raccontaci dove si svolgerà il lavoro e che cosa vuoi realizzare. Se preferisci, scrivici o chiamaci direttamente.</p>
 <div class="direct"><a href="mailto:info@si4.it">info@si4.it</a><a href="tel:+390815571622">081 5571622</a></div>
 <dl class="where"><div><dt>Sede legale</dt><dd>Via Grande degli Orefici 14, Napoli</dd></div><div><dt>Sede operativa</dt><dd>Centro Direzionale, Isola A3, Napoli</dd></div><div><dt>PEC</dt><dd><a href="mailto:si4@pec.it">si4@pec.it</a></dd></div></dl><p class="where-note">Lavoriamo in tutta Italia.</p></div></section>
-<section class="paper formwrap"><div class="wrap">
-<h2>Scrivici</h2>
+<section class="paper formwrap" id="richiesta"><div class="wrap">
+<h2>Raccontaci il progetto</h2>
 <form class="contact-form" novalidate data-endpoint="" action="mailto:info@si4.it" method="post">
+<p class="context" id="f-context" hidden></p>
 <div class="field"><label for="f-nome">Nome e cognome</label><input id="f-nome" name="nome" autocomplete="name" required aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
 <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
 <div class="field"><label for="f-ente">Ente, azienda o scuola <span class="opt">(facoltativo)</span></label><input id="f-ente" name="ente" autocomplete="organization"></div>
-<fieldset class="field"><legend>Chi sei</legend><div class="choice" role="radiogroup" aria-describedby="e-tipo">
-<label><input type="radio" name="tipo" value="business" required> Ente o impresa</label>
+<fieldset class="field wide"><legend>Chi sei</legend><div class="choice" role="radiogroup" aria-describedby="e-tipo">
+<label><input type="radio" name="tipo" value="impresa" required> Impresa</label>
+<label><input type="radio" name="tipo" value="ente"> Ente pubblico</label>
 <label><input type="radio" name="tipo" value="scuola"> Scuola</label></div><p class="err" id="e-tipo"></p></fieldset>
+<div class="field"><label for="f-luogo">Dove si svolgerà il lavoro <span class="opt">(facoltativo)</span></label><input id="f-luogo" name="luogo" placeholder="Comune o sede"></div>
 <div class="field"><label for="f-servizio">Servizio di interesse</label><select id="f-servizio" name="servizio">
 <option value="">Non lo so ancora</option>
 <optgroup label="Enti e imprese"><option value="reti-telecomunicazioni">Reti e telecomunicazioni</option><option value="energia-smart-building">Energia e Smart Building</option><option value="edilizia-impianti">Edilizia e impianti</option><option value="project-management">Project management</option><option value="allestimenti-tecnici">Allestimenti tecnici</option></optgroup>
 <optgroup label="Scuole"><option value="ambienti-apprendimento">Ambienti di apprendimento</option><option value="laboratori">Laboratori</option><option value="reti-infrastrutture-digitali">Reti e infrastrutture digitali</option><option value="sostenibilita-edugreen">Sostenibilità ed EduGreen</option><option value="formazione">Formazione</option></optgroup></select></div>
-<div class="field wide"><label for="f-msg">Messaggio</label><textarea id="f-msg" name="messaggio" rows="6" required aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+<div class="field wide"><label for="f-msg">Che cosa vuoi realizzare</label><p class="hint" id="f-hint">Indica il luogo, il tipo di intervento e i tempi che hai in mente.</p><textarea id="f-msg" name="messaggio" rows="6" required aria-describedby="f-hint e-msg"></textarea><p class="err" id="e-msg"></p></div>
 <div class="hp" aria-hidden="true"><label for="f-sito">Non compilare</label><input id="f-sito" name="sito" tabindex="-1" autocomplete="off"></div>
 <div class="field wide check"><label><input type="checkbox" name="privacy" required aria-describedby="e-privacy"><span>Ho letto l’<a href="privacy.html">informativa sulla privacy</a> e acconsento al trattamento dei dati per ricevere una risposta.</span></label><p class="err" id="e-privacy"></p></div>
-<div class="wide send"><button class="cta" type="submit">Invia il messaggio<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><p class="status" role="status" aria-live="polite"></p></div>
+<div class="wide send"><button class="cta" type="submit">Prepara l’e-mail<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><p class="status" role="status" aria-live="polite"></p></div>
 </form></div></section>
 <script>(()=>{
 const f=document.querySelector('.contact-form');if(!f)return
-const map={"reti-telecomunicazioni":"business","energia-smart-building":"business","edilizia-impianti":"business","project-management":"business","allestimenti-tecnici":"business","ambienti-apprendimento":"scuola","laboratori":"scuola","reti-infrastrutture-digitali":"scuola","sostenibilita-edugreen":"scuola","formazione":"scuola","business":"business","educational":"scuola"}
-const q=new URLSearchParams(location.search).get('servizio')
+const map={"reti-telecomunicazioni":"impresa","energia-smart-building":"impresa","edilizia-impianti":"impresa","project-management":"impresa","allestimenti-tecnici":"impresa","ambienti-apprendimento":"scuola","laboratori":"scuola","reti-infrastrutture-digitali":"scuola","sostenibilita-edugreen":"scuola","formazione":"scuola","business":"impresa","educational":"scuola"}
+const works={"ftth-telecom-italia":"Rete FTTH su tratta cittadina","pon-fesr-reti-campania":"Reti cablate e wireless in oltre 30 complessi","pnrr-classroom":"Aule rinnovate in quattro sedi","school-factory-lab-arzano":"School Factory Lab","digital-hub-giugliano":"Digital Hub","laboratori-chimica-fisica-moda":"Laboratori di Chimica, Fisica e Moda","edugreen-napoli":"EduGreen negli istituti Livatino, Casanova e Siani","palazzo-reale-napoli":"Allestimento tecnico a Palazzo Reale"}
+const rooms=['Tradizionale','STEM','Immersiva','Robotica','Collaborativa']
+const tips={impresa:'Descrivi la sede, gli impianti esistenti e quali attività devono continuare durante i lavori.',ente:'Indica il Comune, gli spazi pubblici coinvolti e a che punto è la progettazione.',scuola:'Indica il plesso, quanti studenti lo usano, gli spazi disponibili e le attività previste.'}
+const P=new URLSearchParams(location.search),q=P.get('servizio'),aula=P.get('aula'),lav=P.get('lavoro')
 if(q&&map[q]){f.tipo.value=map[q];if(f.servizio.querySelector('option[value="'+q+'"]'))f.servizio.value=q}
+if(aula!==null&&rooms[aula]){f.tipo.value='scuola';if(!q)f.servizio.value='ambienti-apprendimento'}
+const ctx=aula!==null&&rooms[aula]?'Aula in configurazione '+rooms[aula]:lav&&works[lav]?'Progetto di riferimento: '+works[lav]:''
+const cx=document.getElementById('f-context');if(ctx){cx.hidden=false;cx.textContent=ctx}
+const hint=document.getElementById('f-hint'),setTip=()=>{if(tips[f.tipo.value])hint.textContent=tips[f.tipo.value]};setTip()
+f.querySelectorAll('[name=tipo]').forEach(r=>r.addEventListener('change',setTip))
+if(q||ctx){const go=()=>document.getElementById('richiesta').scrollIntoView({block:'start'});if(document.readyState==='complete')go();else addEventListener('load',go)}
 const st=f.querySelector('.status'),btn=f.querySelector('[type=submit]')
 const rules=[['nome',v=>v.trim().length>1,'Scrivi il tuo nome.'],['email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()),'Scrivi un indirizzo email valido, per esempio nome@dominio.it.'],
-['tipo',v=>!!v,'Scegli se scrivi per un ente o impresa o per una scuola.'],['messaggio',v=>v.trim().length>9,'Scrivi qualche riga sul progetto.'],['privacy',(v,el)=>el.checked,'Serve il consenso per poterti rispondere.']]
+['tipo',v=>!!v,'Scegli se scrivi per un’impresa, un ente pubblico o una scuola.'],['messaggio',v=>v.trim().length>9,'Scrivi qualche riga sul progetto.'],['privacy',(v,el)=>el.checked,'Serve il consenso per poterti rispondere.']]
 const err={nome:'e-nome',email:'e-email',tipo:'e-tipo',messaggio:'e-msg',privacy:'e-privacy'}
 function check(name){const r=rules.find(x=>x[0]===name);const el=f.elements[name];const first=el.length&&!el.tagName?el[0]:el
  const ok=r[1](el.value||'',first);document.getElementById(err[name]).textContent=ok?'':r[2]
@@ -48,8 +60,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();st.textContent=''
    f.reset();st.textContent='Messaggio inviato. Ti rispondiamo all’indirizzo che hai indicato.'}
   catch{st.textContent='Non siamo riusciti a inviare il messaggio. Riprova o scrivi a info@si4.it.'}
   btn.disabled=false;return}
- const subject='Richiesta dal sito: '+(f.servizio.value?sv:(f.tipo.value==='scuola'?'scuola':'ente o impresa'))
- const body=['Nome: '+data.get('nome'),'Email: '+data.get('email'),'Ente/azienda/scuola: '+(data.get('ente')||'-'),'Servizio: '+sv,'',data.get('messaggio')].join('\n')
+ const who={impresa:'impresa',ente:'ente pubblico',scuola:'scuola'}[f.tipo.value]
+ const subject='Richiesta dal sito: '+(f.servizio.value?sv:who)+(ctx?' · '+ctx:'')
+ const body=['Buongiorno Si4,','',data.get('messaggio'),'',ctx,'Luogo: '+(data.get('luogo')||'-'),'Servizio: '+sv,'','Nome: '+data.get('nome'),'Scrivo per: '+who+(data.get('ente')?' ('+data.get('ente')+')':''),'Email: '+data.get('email')].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')
  location.href='mailto:info@si4.it?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
  st.textContent='Si è aperto il tuo programma di posta con il messaggio già scritto: controllalo e premi Invia.'})
 })()</script></main><footer><div class="wrap"><div class="closing"><a href="index.html">Torna alla home</a></div><div class="legal"><strong>Si4 S.r.l.</strong><span>P. IVA 06557471213</span><a href="mailto:info@si4.it">info@si4.it</a><a href="tel:+390815571622">081 5571622</a><a href="privacy.html">Privacy</a></div><small>Viste 3D e immagini illustrative. Fotografie provvisorie: Unsplash e Wikimedia Commons, <a href="privacy.html#crediti">crediti</a>.</small></div></footer><script>const menu=document.querySelector('.toggle'), nav=document.querySelector('nav')
