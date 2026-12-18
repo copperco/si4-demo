@@ -587,3 +587,27 @@ html:has(dialog[open]){overflow:hidden}
 .job-meta,.job-tags{align-self:flex-start}
 @media(max-width:760px){.job-hero .ov{-webkit-mask-image:linear-gradient(#000 28%,transparent 40%);mask-image:linear-gradient(#000 28%,transparent 40%)}}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Revisione anti-template, 18/12: niente accento menta, menu piatto, card a tavola */
+:root{--accent:#ffb43f}
+header{top:0}
+header .wrap{border:0;border-radius:0;background:none;padding:0;min-height:76px;border-bottom:1px solid #ffffff2e}
+header{background:#071823}
+.cta{background:var(--ink);color:#fff;border-radius:3px}
+.hero .cta,.cover .cta,.lab .cta,.svc .cta,.plates .cta,.job-hero .cta,.reqs .cta,footer .cta{background:#fff;color:var(--ink)}
+.cta.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
+.page3 .cta,.page3 .content .cta,.send .cta{background:var(--ink);color:#fff}
+@media(hover:hover) and (pointer:fine){.cta:hover,.page3 .cta:hover{background:var(--accent);color:var(--ink)}.cta.alt:hover{background:#ffffff14;color:#fff}}
+.text-link{font-weight:700;border-bottom:1px solid #ffffff80;min-height:44px}
+@media(hover:hover) and (pointer:fine){.text-link:hover{border-color:var(--accent)}}
+.label,.route small,.entries small,.next small{color:#0b7285}
+@media(hover:hover){.route:hover,.next:hover,summary:hover{color:#0b7285}}
+/* tavole come righe di un foglio, non card arrotondate */
+.plates .grid{gap:0;border-top:1px solid #ffffff2e;border-left:1px solid #ffffff2e}
+.plate{border:0;border-right:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;border-radius:0;background:transparent}
+.paper .plates .grid,.paper.plates .grid{border-color:#1f242c26}
+.paper .plate{background:transparent;border-color:#1f242c26}
+.frame rect{rx:0}
+.req{border-radius:0}
+.req-grid{gap:0;border-top:1px solid #ffffff2e;border-left:1px solid #ffffff2e}
+.req{border:0;border-right:1px solid #ffffff2e;border-bottom:1px solid #ffffff2e;background:transparent}
