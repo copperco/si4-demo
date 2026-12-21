@@ -1,3 +1,3 @@
-# Si4 · sito demo (versione Claude)
+# Si4 · sito demo (base comune V12)
 
 Anteprima per il cliente. Foto stock e alcuni dati sono provvisori. Non indicizzata.

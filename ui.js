@@ -71,7 +71,7 @@ if(group){
  if(beginning&&dest===0&&now-beginning<3100){draw(.017*ease((now-beginning)/3100),compact,now/1000-startClock);update()}else{beginning=0;draw(.017+.823*u,compact,now/1000-startClock)}
  const idx=t<.129?0:t<.36?1:t<.565?2:t<.832?3:4
  show(copy,1-ease((t-.05)/.07))
- show(chapters[0],ease((t-.132)/.049)*(1-ease((t-.286)/.05)))
+ show(chapters[0],ease((t-.132)/.049)*(1-ease((t-.226)/.045)))
  show(chapters[1],ease((t-.385)/.04)*(1-ease((t-.538)/.055)))
  show(chapters[2],ease((t-.59)/.05)*(1-ease((t-.806)/.06)))
  show(chapters[3],ease((t-.838)/.065))
@@ -133,6 +133,32 @@ if(group){
  // durante il caricamento niente immagine ferma: solo il fondo scuro, poi la scena entra in dissolvenza
  const root=document.documentElement;root.classList.add('attesa')
  const still=()=>root.classList.remove('attesa')
+if(window.Worker&&canvas.transferControlToOffscreen&&window.createImageBitmap){
+ let worker
+ try{
+ worker=new Worker('render.js')
+ const off=canvas.transferControlToOffscreen()
+ let busy=false,pending=null
+ const send=args=>{
+ if(busy){pending=args;return}
+ busy=true
+ worker.postMessage({args,width:canvas.clientWidth,height:canvas.clientHeight,dpr:devicePixelRatio})
+ }
+ const fail=()=>{worker.terminate();draw=null;still();root.classList.add('ferma');mode();observeModel()}
+ worker.onerror=fail
+ worker.onmessage=e=>{
+ if(e.data==='failed'){fail();return}
+ if(e.data==='ready'){draw=(...args)=>send(args);beginning=performance.now();mode();still();observeModel();return}
+ busy=false
+ if(pending){const last=pending;pending=null;send(last)}
+ }
+ worker.postMessage({surface:off,touch:matchMedia('(pointer:coarse)').matches,width:canvas.clientWidth,height:canvas.clientHeight,dpr:devicePixelRatio},[off])
+ return
+ }catch{worker?.terminate()}
+}
+
+
+
  const s=document.createElement('script')
  s.src='viaggio.js'
  s.onerror=()=>{still();root.classList.add('ferma');mode()}

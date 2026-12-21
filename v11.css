@@ -1,0 +1,102 @@
+@media(min-width:761px){
+ .hero .actions{gap:34px}
+ .hero .actions .school10.text-link{min-height:44px;background:transparent;color:#fff;padding:0;border:none;border-bottom:1px solid #ffffff80;border-radius:0}
+ .hero .actions .school10.text-link:hover{border-color:var(--accent)}
+}
+.page2 .tech11{padding:0 26px 22px;gap:12px;transition:background .25s}
+.tech11.expanded{background:#102637}
+.open11{display:flex;width:100%;flex-direction:column;align-items:flex-start;text-align:left;color:inherit;padding:26px 0 0;gap:12px}
+.open11 .sym{height:124px;max-width:90%;width:auto;transition:transform .35s}
+.expanded .sym{transform:translateX(6px)}
+.name11{font-size:clamp(20px,1.7vw,25px);font-weight:680;line-height:1.16;letter-spacing:-.03em}
+.plus11{position:absolute;right:24px;top:24px;width:22px;height:22px;transition:transform .25s}
+.plus11:before,.plus11:after{content:'';position:absolute;left:2px;top:10px;width:18px;height:1.5px;background:#62dafa}
+.plus11:after{transform:rotate(90deg)}
+.expanded .plus11{transform:rotate(45deg)}
+.explain11{min-height:7.8em;font-size:15px;line-height:1.45;color:#d4dfe8}
+.explain11 ul{margin:0;padding-left:17px}
+.explain11 li{margin-bottom:5px}
+.explain11 li::marker{color:#49d6ff}
+.tech11 .detail11{display:flex;width:100%;margin-top:auto;justify-content:space-between;font-size:15px;font-weight:650;border-top:1px solid #ffffff38;padding-top:10px}
+.tech11 .detail11:hover{color:#49d6ff}
+.detail11 span{font-size:21px}
+.plan11{grid-area:s;align-self:center;min-width:0}
+.plan11 svg{display:block}
+.plan11 .stats11{text-align:center;margin:15px auto 0;color:#43545e;font-size:14px}
+.clear11,.unsure11{font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.clear11{margin-bottom:10px}
+.needs10[open] .brief10:empty{display:none}
+.contact11{padding:76px 0 0;background:#071823;color:white}
+.contact11 .wrap{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:4vw}
+.contact11 h1{font-size:clamp(52px,5.7vw,102px);max-width:10em}
+.contact11 .wrap>div:first-child{padding:5.5vw 0}
+.contact11 p{margin:22px 0;color:#d3dfe4;max-width:28em}
+.city11{position:relative;align-self:stretch;overflow:hidden}
+.city11 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.city11:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#071823ea,transparent 58%)}
+.city11 div{position:absolute;bottom:2.5vw;left:2.5vw;right:2.5vw;z-index:1;display:flex;align-items:center;gap:16px;font-weight:700}
+.city11 span{font-size:15px;font-weight:500;border-left:1px solid var(--accent);padding-left:16px}
+.direct11{display:flex;flex-wrap:wrap;gap:4px 30px}
+.direct11 a{font-size:clamp(18px,1.75vw,32px);font-weight:650;border-bottom:2px solid var(--accent)}
+.direct11 a:hover{color:var(--accent)}
+.contact-form .choice label{position:relative;flex-direction:column;align-items:flex-start;padding:20px;gap:14px;border:1px solid #aeb8b9;transition:background .2s,color .2s}
+.choice .profileArt{width:125px;max-width:72%;margin:12px 0}
+.choice input{position:absolute;top:16px;right:16px;width:19px;height:19px}
+.profileArt .energy{stroke:#ad6200}
+.choice label:has(input:checked) .energy{stroke:#ffb43f}
+.contact-form .choice label:hover{border-color:#ad6200}
+.contact-form .choice label:focus-within{outline:2px solid #bf7808;outline-offset:3px}
+#richiesta{padding:clamp(42px,4.4vw,82px) 0}
+.choose11{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.unsure11[aria-pressed=true]:before{content:'✓'}
+.contact-form .step10{row-gap:16px}
+.options10 button[aria-pressed=true] svg.sym{stroke:white}
+.options10 button[aria-pressed=true] svg.sym text{fill:white}
+.send .cta{order:-1}
+#richiesta .mail11{font-size:14px;margin:0;color:#40535d}
+.recap11{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:4vw 0}
+.recap11 strong{display:block;font-size:18px;margin-bottom:8px}
+.recap11 a{min-height:auto;text-decoration:underline}
+@media(min-width:901px){
+ .roomgrid:has(.needs10[open]) .plan11{position:sticky;top:28px;align-self:start;margin-top:45px}
+}
+@media(max-width:900px){
+ .contact11 h1{font-size:clamp(38px,6.3vw,54px)}
+ .contact11 .wrap{grid-template-columns:1fr .85fr}
+ .recap11{font-size:15px}
+}
+@media(max-width:760px){
+ .contact11{padding:70px 0 0}
+ .contact11 .wrap{display:block}
+ .contact11 .wrap>div:first-child{padding:32px 0}
+ .city11{height:clamp(145px,42vw,240px)}
+ .city11 img{object-position:center 55%}
+ .city11 div{bottom:15px;left:15px;font-size:15px;gap:10px}
+ .city11 span{font-size:13px;padding-left:10px}
+ .direct11{gap:16px}
+ .contact-form .choice label{flex-direction:row;align-items:center;padding:12px 40px 12px 12px}
+ .choice .profileArt{width:66px;margin:0}
+ .choice input{top:calc(50% - 12px)}
+ .recap11{grid-template-columns:1fr;padding:40px 0;gap:20px}
+ .explain11{min-height:0}
+ .open11 .sym{height:95px}
+ .open11{padding-top:18px}
+ .choose11{flex-wrap:wrap}
+ .choose11 button{font-size:14px}
+ .page2 .tech11{padding-inline:20px}
+ .needs10 summary{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.open11 .sym,.plus11{transition:none}}
+
+
+/* ===== V12 (Claude): rifiniture di coerenza ===== */
+/* il pulsante bianco sulle intestazioni Educational reagisce al mouse come gli altri */
+@media(hover:hover) and (pointer:fine){.page3 .cover .cta:hover,.page3 .hero .cta:hover,.page3 .lab .cta:hover{background:var(--accent);color:var(--ink)}}
+/* Chi siamo, "Approfondisci": stesso comportamento degli altri link con freccia */
+.about article a{display:inline-flex;align-items:center;gap:10px;font-weight:650;margin-top:16px}
+.about article a svg{transition:transform .2s cubic-bezier(.23,1,.32,1)}
+@media(hover:hover) and (pointer:fine){.about article a:hover{color:#0b7285}.about article a:hover svg{transform:translateX(4px)}}
+/* recapiti sottolineati: cambiano colore al passaggio */
+@media(hover:hover){.formwrap~* a[href^=mailto]:hover,main a[href^="mailto:si4@pec"]:hover{color:#0b7285}}
+/* Contatti: titolo in cima e titolo del modulo nelle misure del resto del sito */
+@media(min-width:761px){.contact11 h1{font-size:clamp(46px,5.4vw,96px)}#richiesta h2{font-size:clamp(30px,3vw,52px)}}
